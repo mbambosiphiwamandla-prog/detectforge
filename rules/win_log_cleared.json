@@ -1,0 +1,3 @@
+{"id":"DF-007","title":"Windows audit log cleared","type":"match","severity":"critical","tactic":"Defense Evasion","technique":"T1070.001",
+ "sources":["windows"],"match":{"event_id":1102},"group_by":"host",
+ "advice":"Attackers clear logs to hide activity. Investigate the host and who held admin rights."}

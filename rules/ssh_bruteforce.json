@@ -1,0 +1,3 @@
+{"id":"DF-001","title":"SSH brute force","type":"threshold","severity":"high","tactic":"Credential Access","technique":"T1110.001",
+ "sources":["auth"],"match":{"action":"ssh_login","outcome":"failure"},"group_by":"src_ip",
+ "threshold":{"count":6,"window_seconds":60},"advice":"Block the source IP, enforce key-only SSH and add fail2ban."}

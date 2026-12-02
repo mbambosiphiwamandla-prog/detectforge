@@ -1,0 +1,4 @@
+{"id":"DF-003","title":"Successful login after brute force","type":"sequence","severity":"critical","tactic":"Initial Access","technique":"T1078",
+ "sources":["auth"],"group_by":"src_ip","window_seconds":900,
+ "sequence":[{"match":{"outcome":"failure"},"count":5},{"match":{"outcome":"success"}}],
+ "advice":"Treat the account as compromised: reset credentials, kill sessions, review activity after the login."}

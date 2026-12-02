@@ -1,0 +1,181 @@
+{
+  "alert_count": 11,
+  "alerts": [
+    {
+      "rule_id": "DF-003",
+      "title": "Successful login after brute force",
+      "severity": "critical",
+      "tactic": "Initial Access",
+      "technique": "T1078",
+      "group": "203.0.113.50",
+      "first_seen": "2026-11-20T10:00:00+00:00",
+      "last_seen": "2026-11-20T10:00:40+00:00",
+      "count": 6,
+      "evidence": [
+        "Nov 20 10:00:00 srv01 sshd[2491]: Failed password for root from 203.0.113.50 port 50000 ssh2",
+        "Nov 20 10:00:02 srv01 sshd[5278]: Failed password for root from 203.0.113.50 port 50001 ssh2",
+        "Nov 20 10:00:04 srv01 sshd[9493]: Failed password for root from 203.0.113.50 port 50002 ssh2"
+      ],
+      "advice": "Treat the account as compromised: reset credentials, kill sessions, review activity after the login."
+    },
+    {
+      "rule_id": "DF-007",
+      "title": "Windows audit log cleared",
+      "severity": "critical",
+      "tactic": "Defense Evasion",
+      "technique": "T1070.001",
+      "group": "WS-FINANCE-01",
+      "first_seen": "2026-11-20T15:10:00+00:00",
+      "last_seen": "2026-11-20T15:10:00+00:00",
+      "count": 1,
+      "evidence": [
+        "{\"TimeCreated\": \"2026-11-20T15:10:00Z\", \"EventID\": 1102, \"Computer\": \"WS-FINANCE-01\", \"TargetUserName\": \"administrator\", \"IpAddress\": null}"
+      ],
+      "advice": "Attackers clear logs to hide activity. Investigate the host and who held admin rights."
+    },
+    {
+      "rule_id": "DF-001",
+      "title": "SSH brute force",
+      "severity": "high",
+      "tactic": "Credential Access",
+      "technique": "T1110.001",
+      "group": "203.0.113.50",
+      "first_seen": "2026-11-20T10:00:00+00:00",
+      "last_seen": "2026-11-20T10:00:10+00:00",
+      "count": 6,
+      "evidence": [
+        "Nov 20 10:00:00 srv01 sshd[2491]: Failed password for root from 203.0.113.50 port 50000 ssh2",
+        "Nov 20 10:00:02 srv01 sshd[5278]: Failed password for root from 203.0.113.50 port 50001 ssh2",
+        "Nov 20 10:00:04 srv01 sshd[9493]: Failed password for root from 203.0.113.50 port 50002 ssh2"
+      ],
+      "advice": "Block the source IP, enforce key-only SSH and add fail2ban."
+    },
+    {
+      "rule_id": "DF-002",
+      "title": "Password spraying (many accounts from one IP)",
+      "severity": "high",
+      "tactic": "Credential Access",
+      "technique": "T1110.003",
+      "group": "198.51.100.9",
+      "first_seen": "2026-11-20T12:00:00+00:00",
+      "last_seen": "2026-11-20T12:01:20+00:00",
+      "count": 5,
+      "evidence": [
+        "Nov 20 12:00:00 srv01 sshd[4714]: Failed password for invalid user admin from 198.51.100.9 port 60000 ssh2",
+        "Nov 20 12:00:20 srv01 sshd[4275]: Failed password for invalid user test from 198.51.100.9 port 60001 ssh2",
+        "Nov 20 12:00:40 srv01 sshd[9480]: Failed password for invalid user oracle from 198.51.100.9 port 60002 ssh2"
+      ],
+      "advice": "Check the targeted accounts for weak passwords and enable MFA."
+    },
+    {
+      "rule_id": "DF-005",
+      "title": "SQL injection attempt",
+      "severity": "high",
+      "tactic": "Initial Access",
+      "technique": "T1190",
+      "group": "203.0.113.200",
+      "first_seen": "2026-11-20T13:00:00+00:00",
+      "last_seen": "2026-11-20T13:00:00+00:00",
+      "count": 1,
+      "evidence": [
+        "203.0.113.200 - - [20/Nov/2026:13:00:00 +0000] \"GET /api/items?id=1%20UNION%20SELECT%20user,pass%20FROM%20users HTTP/1.1\" 200 512"
+      ],
+      "advice": "Use parameterised queries and put a WAF in front of the app."
+    },
+    {
+      "rule_id": "DF-005",
+      "title": "SQL injection attempt",
+      "severity": "high",
+      "tactic": "Initial Access",
+      "technique": "T1190",
+      "group": "203.0.113.200",
+      "first_seen": "2026-11-20T13:01:00+00:00",
+      "last_seen": "2026-11-20T13:01:00+00:00",
+      "count": 1,
+      "evidence": [
+        "203.0.113.200 - - [20/Nov/2026:13:01:00 +0000] \"GET /api/items?id=1'%20OR%201=1-- HTTP/1.1\" 200 512"
+      ],
+      "advice": "Use parameterised queries and put a WAF in front of the app."
+    },
+    {
+      "rule_id": "DF-006",
+      "title": "Path traversal attempt",
+      "severity": "high",
+      "tactic": "Initial Access",
+      "technique": "T1190",
+      "group": "203.0.113.200",
+      "first_seen": "2026-11-20T13:02:00+00:00",
+      "last_seen": "2026-11-20T13:02:00+00:00",
+      "count": 1,
+      "evidence": [
+        "203.0.113.200 - - [20/Nov/2026:13:02:00 +0000] \"GET /download?file=../../../../etc/passwd HTTP/1.1\" 200 512"
+      ],
+      "advice": "Canonicalise and validate file paths on the server."
+    },
+    {
+      "rule_id": "DF-006",
+      "title": "Path traversal attempt",
+      "severity": "high",
+      "tactic": "Initial Access",
+      "technique": "T1190",
+      "group": "203.0.113.200",
+      "first_seen": "2026-11-20T13:03:00+00:00",
+      "last_seen": "2026-11-20T13:03:00+00:00",
+      "count": 1,
+      "evidence": [
+        "203.0.113.200 - - [20/Nov/2026:13:03:00 +0000] \"GET /view?page=%2e%2e%2f%2e%2e%2fetc/passwd HTTP/1.1\" 200 512"
+      ],
+      "advice": "Canonicalise and validate file paths on the server."
+    },
+    {
+      "rule_id": "DF-008",
+      "title": "New account created then added to Administrators",
+      "severity": "high",
+      "tactic": "Persistence",
+      "technique": "T1136.001",
+      "group": "svc_backup2",
+      "first_seen": "2026-11-20T15:00:00+00:00",
+      "last_seen": "2026-11-20T15:02:00+00:00",
+      "count": 2,
+      "evidence": [
+        "{\"TimeCreated\": \"2026-11-20T15:00:00Z\", \"EventID\": 4720, \"Computer\": \"WS-FINANCE-01\", \"TargetUserName\": \"svc_backup2\", \"IpAddress\": null}",
+        "{\"TimeCreated\": \"2026-11-20T15:02:00Z\", \"EventID\": 4732, \"Computer\": \"WS-FINANCE-01\", \"TargetUserName\": \"svc_backup2\", \"IpAddress\": null}"
+      ],
+      "advice": "Confirm the change was approved; disable the account if not."
+    },
+    {
+      "rule_id": "DF-004",
+      "title": "Web vulnerability scan (burst of 404s)",
+      "severity": "medium",
+      "tactic": "Reconnaissance",
+      "technique": "T1595.002",
+      "group": "198.51.100.77",
+      "first_seen": "2026-11-20T11:00:00+00:00",
+      "last_seen": "2026-11-20T11:00:14+00:00",
+      "count": 15,
+      "evidence": [
+        "198.51.100.77 - - [20/Nov/2026:11:00:00 +0000] \"GET /admin HTTP/1.1\" 404 150",
+        "198.51.100.77 - - [20/Nov/2026:11:00:01 +0000] \"GET /.env HTTP/1.1\" 404 150",
+        "198.51.100.77 - - [20/Nov/2026:11:00:02 +0000] \"GET /wp-login.php HTTP/1.1\" 404 150"
+      ],
+      "advice": "Rate limit or block the source and review exposed paths."
+    },
+    {
+      "rule_id": "DF-009",
+      "title": "Windows failed-logon burst",
+      "severity": "medium",
+      "tactic": "Credential Access",
+      "technique": "T1110",
+      "group": "198.51.100.23",
+      "first_seen": "2026-11-20T14:00:00+00:00",
+      "last_seen": "2026-11-20T14:00:35+00:00",
+      "count": 8,
+      "evidence": [
+        "{\"TimeCreated\": \"2026-11-20T14:00:00Z\", \"EventID\": 4625, \"Computer\": \"WS-FINANCE-01\", \"TargetUserName\": \"administrator\", \"IpAddress\": \"198.51.100.23\"}",
+        "{\"TimeCreated\": \"2026-11-20T14:00:05Z\", \"EventID\": 4625, \"Computer\": \"WS-FINANCE-01\", \"TargetUserName\": \"administrator\", \"IpAddress\": \"198.51.100.23\"}",
+        "{\"TimeCreated\": \"2026-11-20T14:00:10Z\", \"EventID\": 4625, \"Computer\": \"WS-FINANCE-01\", \"TargetUserName\": \"administrator\", \"IpAddress\": \"198.51.100.23\"}"
+      ],
+      "advice": "Lock out the source and review the targeted accounts."
+    }
+  ]
+}

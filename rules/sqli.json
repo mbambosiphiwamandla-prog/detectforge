@@ -1,0 +1,3 @@
+{"id":"DF-005","title":"SQL injection attempt","type":"match","severity":"high","tactic":"Initial Access","technique":"T1190",
+ "sources":["web"],"match":{"path":{"regex":"(union(%20|\\+| )+select|or(%20|\\+| )+1(%3d|=)1|sleep\\(\\d|information_schema|%27(%20|\\+| )*or)"}},
+ "advice":"Use parameterised queries and put a WAF in front of the app."}

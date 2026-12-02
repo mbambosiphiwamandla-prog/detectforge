@@ -1,0 +1,4 @@
+{"id":"DF-008","title":"New account created then added to Administrators","type":"sequence","severity":"high","tactic":"Persistence","technique":"T1136.001",
+ "sources":["windows"],"group_by":"user","window_seconds":900,
+ "sequence":[{"match":{"event_id":4720}},{"match":{"event_id":4732}}],
+ "advice":"Confirm the change was approved; disable the account if not."}

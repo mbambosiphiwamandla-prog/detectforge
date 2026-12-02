@@ -1,0 +1,3 @@
+{"id":"DF-006","title":"Path traversal attempt","type":"match","severity":"high","tactic":"Initial Access","technique":"T1190",
+ "sources":["web"],"match":{"path":{"regex":"(\\.\\./|%2e%2e%2f|/etc/passwd|\\.\\.%5c)"}},
+ "advice":"Canonicalise and validate file paths on the server."}

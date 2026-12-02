@@ -1,0 +1,211 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "DetectForge",
+          "rules": [
+            {
+              "id": "DF-002",
+              "name": "Password spraying (many accounts from one IP)",
+              "shortDescription": {
+                "text": "Password spraying (many accounts from one IP)"
+              },
+              "properties": {
+                "tags": [
+                  "T1110.003",
+                  "Credential Access"
+                ]
+              }
+            },
+            {
+              "id": "DF-006",
+              "name": "Path traversal attempt",
+              "shortDescription": {
+                "text": "Path traversal attempt"
+              },
+              "properties": {
+                "tags": [
+                  "T1190",
+                  "Initial Access"
+                ]
+              }
+            },
+            {
+              "id": "DF-005",
+              "name": "SQL injection attempt",
+              "shortDescription": {
+                "text": "SQL injection attempt"
+              },
+              "properties": {
+                "tags": [
+                  "T1190",
+                  "Initial Access"
+                ]
+              }
+            },
+            {
+              "id": "DF-001",
+              "name": "SSH brute force",
+              "shortDescription": {
+                "text": "SSH brute force"
+              },
+              "properties": {
+                "tags": [
+                  "T1110.001",
+                  "Credential Access"
+                ]
+              }
+            },
+            {
+              "id": "DF-003",
+              "name": "Successful login after brute force",
+              "shortDescription": {
+                "text": "Successful login after brute force"
+              },
+              "properties": {
+                "tags": [
+                  "T1078",
+                  "Initial Access"
+                ]
+              }
+            },
+            {
+              "id": "DF-004",
+              "name": "Web vulnerability scan (burst of 404s)",
+              "shortDescription": {
+                "text": "Web vulnerability scan (burst of 404s)"
+              },
+              "properties": {
+                "tags": [
+                  "T1595.002",
+                  "Reconnaissance"
+                ]
+              }
+            },
+            {
+              "id": "DF-008",
+              "name": "New account created then added to Administrators",
+              "shortDescription": {
+                "text": "New account created then added to Administrators"
+              },
+              "properties": {
+                "tags": [
+                  "T1136.001",
+                  "Persistence"
+                ]
+              }
+            },
+            {
+              "id": "DF-009",
+              "name": "Windows failed-logon burst",
+              "shortDescription": {
+                "text": "Windows failed-logon burst"
+              },
+              "properties": {
+                "tags": [
+                  "T1110",
+                  "Credential Access"
+                ]
+              }
+            },
+            {
+              "id": "DF-007",
+              "name": "Windows audit log cleared",
+              "shortDescription": {
+                "text": "Windows audit log cleared"
+              },
+              "properties": {
+                "tags": [
+                  "T1070.001",
+                  "Defense Evasion"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "DF-003",
+          "level": "error",
+          "message": {
+            "text": "Successful login after brute force from 203.0.113.50 (6 events, T1078)"
+          }
+        },
+        {
+          "ruleId": "DF-007",
+          "level": "error",
+          "message": {
+            "text": "Windows audit log cleared from WS-FINANCE-01 (1 events, T1070.001)"
+          }
+        },
+        {
+          "ruleId": "DF-001",
+          "level": "error",
+          "message": {
+            "text": "SSH brute force from 203.0.113.50 (6 events, T1110.001)"
+          }
+        },
+        {
+          "ruleId": "DF-002",
+          "level": "error",
+          "message": {
+            "text": "Password spraying (many accounts from one IP) from 198.51.100.9 (5 events, T1110.003)"
+          }
+        },
+        {
+          "ruleId": "DF-005",
+          "level": "error",
+          "message": {
+            "text": "SQL injection attempt from 203.0.113.200 (1 events, T1190)"
+          }
+        },
+        {
+          "ruleId": "DF-005",
+          "level": "error",
+          "message": {
+            "text": "SQL injection attempt from 203.0.113.200 (1 events, T1190)"
+          }
+        },
+        {
+          "ruleId": "DF-006",
+          "level": "error",
+          "message": {
+            "text": "Path traversal attempt from 203.0.113.200 (1 events, T1190)"
+          }
+        },
+        {
+          "ruleId": "DF-006",
+          "level": "error",
+          "message": {
+            "text": "Path traversal attempt from 203.0.113.200 (1 events, T1190)"
+          }
+        },
+        {
+          "ruleId": "DF-008",
+          "level": "error",
+          "message": {
+            "text": "New account created then added to Administrators from svc_backup2 (2 events, T1136.001)"
+          }
+        },
+        {
+          "ruleId": "DF-004",
+          "level": "warning",
+          "message": {
+            "text": "Web vulnerability scan (burst of 404s) from 198.51.100.77 (15 events, T1595.002)"
+          }
+        },
+        {
+          "ruleId": "DF-009",
+          "level": "warning",
+          "message": {
+            "text": "Windows failed-logon burst from 198.51.100.23 (8 events, T1110)"
+          }
+        }
+      ]
+    }
+  ]
+}

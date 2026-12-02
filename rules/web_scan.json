@@ -1,0 +1,3 @@
+{"id":"DF-004","title":"Web vulnerability scan (burst of 404s)","type":"threshold","severity":"medium","tactic":"Reconnaissance","technique":"T1595.002",
+ "sources":["web"],"match":{"status":404},"group_by":"src_ip","threshold":{"count":15,"window_seconds":60},
+ "advice":"Rate limit or block the source and review exposed paths."}
